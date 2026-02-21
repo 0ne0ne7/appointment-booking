@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - DocCare | AppointmentBooking System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid white;
+            padding-bottom: 5px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Services Section */
+        .services-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .service-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .service-details {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .service-details li {
+            color: #666;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-details li::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .service-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Specialties Section */
+        .specialties-section {
+            background-color: #f9f9f9;
+            padding: 80px 20px;
+        }
+
+        .specialties-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .specialty-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .specialty-item:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .specialty-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .specialty-item h4 {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .specialty-item:hover h4 {
+            color: white;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step-item {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step-item h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .step-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: #f9f9f9;
+            padding: 80px 20px;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question h3 {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .faq-answer {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">📅 DocCare</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="appointments.html">Appointments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Our Services</h1>
+            <p>Comprehensive healthcare services tailored to your needs</p>
+        </section>
+
+        <section class="services-section">
+            <h2 class="section-title">Medical Services We Offer</h2>
+            <p class="section-subtitle">Choose from a wide range of specialized healthcare services</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🩺</div>
+                    <h3>General Check-up</h3>
+                    <p class="service-description">Comprehensive health assessment including vital signs, physical examination, and basic lab tests.</p>
+                    <ul class="service-details">
+                        <li>Complete physical examination</li>
+                        <li>Blood pressure monitoring</li>
+                        <li>Basic lab tests included</li>
+                        <li>Health consultation</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">$99</span>
+                        <a href="appointments.html" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🦷</div>
+                    <h3>Dental Care</h3>
+                    <p class="service-description">Complete dental services including cleaning, fillings, extractions, and cosmetic dentistry.</p>
+                    <ul class="service-details">
+                        <li>Teeth cleaning & polishing</li>
+                        <li>Fillings & extractions</li>
+                        <li>Root canal treatment</li>
+                        <li>Teeth whitening</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">$149</span>
+                        <a href="appointments.html" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👁️</div>
+                    <h3>Eye Examination</h3>
+                    <p class="service-description">Comprehensive eye tests, vision screening, and consultation with expert ophthalmologists.</p>
+                    <ul class="service-details">
+                        <li>Vision acuity test</li>
+                        <li>Glaucoma screening</li>
+                        <li>Retinal examination</li>
+                        <li>Contact lens fitting</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">$79</span>
+                        <a href="appointments.html" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">❤️</div>
+                    <h3>Cardiology</h3>
+                    <p class="service-description">Expert cardiac care including ECG, stress tests, and consultation with heart specialists.</p>
+                    <ul class="service-details">
+                        <li>ECG & EKG testing</li>
+                        <li>Stress test</li>
+                        <li>Heart rhythm monitoring</li>
+                        <li>Cardiac consultation</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">$199</span>
+                        <a href="appointments.html" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3>Neurology</h3>
+                    <p class="service-description">Specialized care for nervous system disorders and neurological conditions.</p>
+                    <ul class="service-details">
+                        <li>Neurological examination</li>
+                        <li>Headache management</li>
+                        <li>Memory assessment</li>
+                        <li>Movement disorder consultation</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">$249</span>
+                        <a href="appointments.html" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🦴</div>
+                    <h3>Orthopedics</h3>
+                    <p class="service-description">Expert care for bone, joint, and muscle conditions with personalized treatment plans.</p>
+                    <ul class="service-details">
+                        <li>Joint pain evaluation</li>
+                        <li>Fracture care</li>
+                        <li>Sports injury treatment</li>
+                        <li>Arthritis management</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">$179</span>
+                        <a href="appointments.html" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p class="service-description">Comprehensive healthcare for children from infancy through adolescence.</p>
+                    <ul class="service-details">
+                        <li>Well-child visits</li>
+                        <li>Vaccinations</li>
+                        <li>Growth monitoring</li>
+                        <li>Developmental screening</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">$89</span>
+                        <a href="appointments.html" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🧪</div>
+                    <h3>Lab Tests</h3>
+                    <p class="service-description">Wide range of diagnostic laboratory tests with quick and accurate results.</p>
+                    <ul class="service-details">
+                        <li>Blood tests</li>
+                        <li>Urine analysis</li>
+                        <li>Thyroid profile</li>
+                        <li>Lipid profile</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">$49</span>
+                        <a href="appointments.html" class="book-btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="specialties-section">
+            <div class="specialties-container">
+                <h2 class="section-title">Our Medical Specialties</h2>
+                <p class="section-subtitle">Expert doctors across 20+ specialties</p>
+                
+                <div class="specialties-grid">
+                    <div class="specialty-item">
+                        <div class="specialty-icon">❤️</div>
+                        <h4>Cardiology</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">🧠</div>
+                        <h4>Neurology</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">🦷</div>
+                        <h4>Dentistry</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">👁️</div>
+                        <h4>Ophthalmology</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">🦴</div>
+                        <h4>Orthopedics</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">👶</div>
+                        <h4>Pediatrics</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">👩‍⚕️</div>
+                        <h4>Gynecology</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">🧬</div>
+                        <h4>Dermatology</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">👂</div>
+                        <h4>ENT</h4>
+                    </div>
+                    <div class="specialty-item">
+                        <div class="specialty-icon">🧘</div>
+                        <h4>Psychiatry</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2 class="section-title">How to Book a Service</h2>
+            <p class="section-subtitle">Simple steps to schedule your appointment</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3>Choose Service</h3>
+                    <p>Browse our services and select the one that matches your healthcare needs</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3>Select Doctor</h3>
+                    <p>Pick from our list of experienced specialists in your chosen field</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3>Pick Date & Time</h3>
+                    <p>Choose a convenient time slot from available appointments</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h3>Confirm & Visit</h3>
+                    <p>Get confirmation and reminders for your scheduled appointment</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="faq-container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do I book an appointment?</h3>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Simply browse our services, select the one you need, choose a convenient time slot, and confirm your booking. You'll receive an instant confirmation.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I cancel or reschedule?</h3>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, you can cancel or reschedule your appointment up to 24 hours before the scheduled time without any charges.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you accept insurance?</h3>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        We accept most major insurance plans. Please contact our support team to verify your specific coverage.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do I prepare for my appointment?</h3>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Bring your ID, insurance card, and any relevant medical records. Arrive 15 minutes before your scheduled time.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Book Your Appointment?</h2>
+                <p>Join thousands of satisfied patients who trust DocCare for their healthcare needs</p>
+                <a href="appointments.html" class="cta-button">Book Appointment Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>DocCare</h3>
+                <p>Your trusted partner for healthcare appointments. Making healthcare accessible and convenient for everyone.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="appointments.html">Book Appointment</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>📞 +1 234 567 890</li>
+                    <li>✉️ info@doccare.com</li>
+                    <li>📍 123 Health Street, Medical District</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DocCare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const arrow = question.querySelector('span');
+                
+                if (answer.style.display === 'none' || !answer.style.display) {
+                    answer.style.display = 'block';
+                    arrow.textContent = '▲';
+                } else {
+                    answer.style.display = 'none';
+                    arrow.textContent = '▼';
+                }
+            });
+        });
+
+        // Hide all answers initially
+        document.querySelectorAll('.faq-answer').forEach(answer => {
+            answer.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

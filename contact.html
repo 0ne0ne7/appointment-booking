@@ -1,0 +1,114 @@
+<?php
+// classes/Contact.php
+require_once 'config/database.php';
+
+class Contact {
+    private $conn;
+    private $table_name = "contact_messages";
+    
+    public $id;
+    public $first_name;
+    public $last_name;
+    public $email;
+    public $phone;
+    public $subject;
+    public $message;
+    public $status;
+    public $ip_address;
+    public $created_at;
+    
+    public function __construct() {
+        $database = new Database();
+        $this->conn = $database->getConnection();
+    }
+    
+    // Save contact message
+    public function saveMessage() {
+        $query = "INSERT INTO " . $this->table_name . "
+                  (first_name, last_name, email, phone, subject, message, ip_address)
+                  VALUES
+                  (:first_name, :last_name, :email, :phone, :subject, :message, :ip_address)";
+        
+        $stmt = $this->conn->prepare($query);
+        
+        // Sanitize inputs
+        $this->first_name = htmlspecialchars(strip_tags($this->first_name));
+        $this->last_name = htmlspecialchars(strip_tags($this->last_name));
+        $this->email = htmlspecialchars(strip_tags($this->email));
+        $this->phone = htmlspecialchars(strip_tags($this->phone));
+        $this->subject = htmlspecialchars(strip_tags($this->subject));
+        $this->message = htmlspecialchars(strip_tags($this->message));
+        $this->ip_address = $_SERVER['REMOTE_ADDR'];
+        
+        // Bind parameters
+        $stmt->bindParam(":first_name", $this->first_name);
+        $stmt->bindParam(":last_name", $this->last_name);
+        $stmt->bindParam(":email", $this->email);
+        $stmt->bindParam(":phone", $this->phone);
+        $stmt->bindParam(":subject", $this->subject);
+        $stmt->bindParam(":message", $this->message);
+        $stmt->bindParam(":ip_address", $this->ip_address);
+        
+        if($stmt->execute()) {
+            $this->id = $this->conn->lastInsertId();
+            return true;
+        }
+        return false;
+    }
+    
+    // Get all messages with pagination
+    public function getMessages($page = 1, $limit = 10) {
+        $offset = ($page - 1) * $limit;
+        
+        $query = "SELECT * FROM " . $this->table_name . "
+                  ORDER BY created_at DESC
+                  LIMIT :offset, :limit";
+        
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(":offset", $offset, PDO::PARAM_INT);
+        $stmt->bindParam(":limit", $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
+    // Get message by ID
+    public function getMessageById($id) {
+        $query = "SELECT * FROM " . $this->table_name . " WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(":id", $id);
+        $stmt->execute();
+        
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    
+    // Update message status
+    public function updateStatus($id, $status) {
+        $query = "UPDATE " . $this->table_name . " SET status = :status WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(":status", $status);
+        $stmt->bindParam(":id", $id);
+        
+        return $stmt->execute();
+    }
+    
+    // Delete message
+    public function deleteMessage($id) {
+        $query = "DELETE FROM " . $this->table_name . " WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(":id", $id);
+        
+        return $stmt->execute();
+    }
+    
+    // Get unread count
+    public function getUnreadCount() {
+        $query = "SELECT COUNT(*) as count FROM " . $this->table_name . " WHERE status = 'unread'";
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        return $row['count'];
+    }
+}
+?>

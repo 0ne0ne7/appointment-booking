@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookAppointment - DocCare | AppointmentBooking System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid white;
+            padding-bottom: 5px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* AppointmentBooking Section */
+        .booking-section {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .booking-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .booking-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .booking-header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .booking-header p {
+            opacity: 0.9;
+        }
+
+        .booking-form {
+            padding: 40px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Time Slots */
+        .time-slots {
+            margin: 30px 0;
+        }
+
+        .time-slots h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .slot-btn {
+            padding: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .slot-btn:hover {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+
+        .slot-btn.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .slot-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f5f5f5;
+        }
+
+        /* Appointment Summary */
+        .appointment-summary {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .appointment-summary h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Doctor Selection Cards */
+        .doctor-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0 30px;
+        }
+
+        .doctor-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .doctor-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+
+        .doctor-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+
+        .doctor-card.selected .doctor-avatar {
+            background: white;
+            color: #667eea;
+        }
+
+        .doctor-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .doctor-specialty {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .doctor-card.selected .doctor-specialty {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 400px;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: white;
+        }
+
+        .modal h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .doctor-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">📅 DocCare</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="appointments.html" class="active">Appointments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Book an Appointment</h1>
+            <p>Schedule your visit with our expert healthcare professionals</p>
+        </section>
+
+        <section class="booking-section">
+            <div class="booking-container">
+                <div class="booking-header">
+                    <h2>Appointment Booking Form</h2>
+                    <p>Please fill in your details to schedule an appointment</p>
+                </div>
+
+                <form class="booking-form" id="appointmentForm">
+                    <!-- Service Selection -->
+                    <div class="form-group">
+                        <label for="service">Select Service *</label>
+                        <select id="service" required onchange="updateDoctors()">
+                            <option value="">Choose a service</option>
+                            <option value="general">General Check-up</option>
+                            <option value="dental">Dental Care</option>
+                            <option value="eye">Eye Examination</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="dermatology">Dermatology</option>
+                        </select>
+                    </div>
+
+                    <!-- Doctor Selection -->
+                    <div class="form-group">
+                        <label>Select Doctor *</label>
+                        <div class="doctor-cards" id="doctorCards">
+                            <!-- Doctors will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" placeholder="Enter your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" placeholder="Enter your last name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                        </div>
+                    </div>
+
+                    <!-- Date Selection -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Preferred Date *</label>
+                            <input type="date" id="date" required min="2024-01-01" onchange="updateTimeSlots()">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientType">Patient Type *</label>
+                            <select id="patientType" required>
+                                <option value="">Select type</option>
+                                <option value="new">New Patient</option>
+                                <option value="existing">Existing Patient</option>
+                                <option value="child">Child (Under 18)</option>
+                                <option value="senior">Senior Citizen (65+)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Time Slots -->
+                    <div class="time-slots">
+                        <h3>Available Time Slots *</h3>
+                        <div class="slot-grid" id="timeSlots">
+                            <!-- Time slots will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" placeholder="Any specific concerns or requirements?"></textarea>
+                    </div>
+
+                    <!-- Appointment Summary -->
+                    <div class="appointment-summary" id="appointmentSummary" style="display: none;">
+                        <h3>Appointment Summary</h3>
+                        <div class="summary-item">
+                            <span class="summary-label">Service:</span>
+                            <span class="summary-value" id="summaryService">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Doctor:</span>
+                            <span class="summary-value" id="summaryDoctor">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Date:</span>
+                            <span class="summary-value" id="summaryDate">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Time:</span>
+                            <span class="summary-value" id="summaryTime">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Patient:</span>
+                            <span class="summary-value" id="summaryPatient">Not selected</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Book Appointment</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2>Appointment Confirmed!</h2>
+            <p>Your appointment has been successfully booked. A confirmation email has been sent to your email address.</p>
+            <button class="modal-btn" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>DocCare</h3>
+                <p>Your trusted partner for healthcare appointments. Making healthcare accessible and convenient for everyone.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="appointments.html">Book Appointment</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>📞 +1 234 567 890</li>
+                    <li>✉️ info@doccare.com</li>
+                    <li>📍 123 Health Street, Medical District</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DocCare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Doctor data
+        const doctors = {
+            general: [
+                { name: "Dr. Sarah Johnson", specialty: "General Medicine", avatar: "SJ" },
+                { name: "Dr. Michael Chen", specialty: "Family Medicine", avatar: "MC" },
+                { name: "Dr. Emily Brown", specialty: "Internal Medicine", avatar: "EB" }
+            ],
+            dental: [
+                { name: "Dr. James Wilson", specialty: "Dentistry", avatar: "JW" },
+                { name: "Dr. Lisa Taylor", specialty: "Orthodontics", avatar: "LT" },
+                { name: "Dr. Robert Martinez", specialty: "Oral Surgery", avatar: "RM" }
+            ],
+            eye: [
+                { name: "Dr. David Lee", specialty: "Ophthalmology", avatar: "DL" },
+                { name: "Dr. Maria Garcia", specialty: "Optometry", avatar: "MG" }
+            ],
+            cardiology: [
+                { name: "Dr. William Davis", specialty: "Cardiology", avatar: "WD" },
+                { name: "Dr. Patricia Miller", specialty: "Interventional Cardiology", avatar: "PM" }
+            ],
+            neurology: [
+                { name: "Dr. Richard Taylor", specialty: "Neurology", avatar: "RT" },
+                { name: "Dr. Jennifer White", specialty: "Clinical Neurology", avatar: "JW" }
+            ],
+            orthopedics: [
+                { name: "Dr. Thomas Anderson", specialty: "Orthopedic Surgery", avatar: "TA" },
+                { name: "Dr. Susan Clark", specialty: "Sports Medicine", avatar: "SC" }
+            ],
+            pediatrics: [
+                { name: "Dr. Elizabeth Martin", specialty: "Pediatrics", avatar: "EM" },
+                { name: "Dr. Charles Wilson", specialty: "Child Health", avatar: "CW" }
+            ],
+            dermatology: [
+                { name: "Dr. Margaret Thompson", specialty: "Dermatology", avatar: "MT" },
+                { name: "Dr. Kevin Lee", specialty: "Cosmetic Dermatology", avatar: "KL" }
+            ]
+        };
+
+        // Time slots data
+        const timeSlots = [
+            "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
+            "02:00 PM", "02:30 PM", "03:00 PM", "03:30 PM", "04:00 PM", "04:30 PM"
+        ];
+
+        let selectedDoctor = null;
+        let selectedTime = null;
+
+        // Update doctors based on selected service
+        function updateDoctors() {
+            const service = document.getElementById('service').value;
+            const doctorCards = document.getElementById('doctorCards');
+            
+            if (!service) {
+                doctorCards.innerHTML = '<p>Please select a service first</p>';
+                return;
+            }
+
+            const serviceDoctors = doctors[service] || [];
+            doctorCards.innerHTML = serviceDoctors.map((doctor, index) => `
+                <div class="doctor-card" onclick="selectDoctor(${index})" id="doctor-${index}">
+                    <div class="doctor-avatar">${doctor.avatar}</div>
+                    <div class="doctor-name">${doctor.name}</div>
+                    <div class="doctor-specialty">${doctor.specialty}</div>
+                </div>
+            `).join('');
+        }
+
+        // Select doctor
+        function selectDoctor(index) {
+            const service = document.getElementById('service').value;
+            const serviceDoctors = doctors[service];
+            
+            // Remove selected class from all doctor cards
+            document.querySelectorAll('.doctor-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked doctor
+            const selectedCard = document.getElementById(`doctor-${index}`);
+            selectedCard.classList.add('selected');
+            
+            // Store selected doctor
+            selectedDoctor = serviceDoctors[index];
+            
+            // Update summary
+            updateSummary();
+        }
+
+        // Update time slots
+        function updateTimeSlots() {
+            const date = document.getElementById('date').value;
+            const slotGrid = document.getElementById('timeSlots');
+            
+            if (!date) {
+                slotGrid.innerHTML = '<p>Please select a date</p>';
+                return;
+            }
+
+            // Randomly mark some slots as unavailable
+            slotGrid.innerHTML = timeSlots.map((slot, index) => {
+                const isAvailable = Math.random() > 0.3; // 70% available
+                return `
+                    <button type="button" 
+                            class="slot-btn ${isAvailable ? '' : 'disabled'}" 
+                            onclick="selectTimeSlot('${slot}')"
+                            ${isAvailable ? '' : 'disabled'}>
+                        ${slot}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Select time slot
+        function selectTimeSlot(slot) {
+            // Remove selected class from all slot buttons
+            document.querySelectorAll('.slot-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked slot
+            event.target.classList.add('selected');
+            
+            // Store selected time
+            selectedTime = slot;
+            
+            // Update summary
+            updateSummary();
+        }
+
+        // Update appointment summary
+        function updateSummary() {
+            const service = document.getElementById('service');
+            const date = document.getElementById('date');
+            const patientType = document.getElementById('patientType');
+            
+            const serviceText = service.options[service.selectedIndex]?.text || 'Not selected';
+            const doctorText = selectedDoctor ? selectedDoctor.name : 'Not selected';
+            const dateText = date.value || 'Not selected';
+            const timeText = selectedTime || 'Not selected';
+            const patientText = patientType.options[patientType.selectedIndex]?.text || 'Not selected';
+            
+            document.getElementById('summaryService').textContent = serviceText;
+            document.getElementById('summaryDoctor').textContent = doctorText;
+            document.getElementById('summaryDate').textContent = dateText;
+            document.getElementById('summaryTime').textContent = timeText;
+            document.getElementById('summaryPatient').textContent = patientText;
+            
+            // Show summary if at least service and doctor are selected
+            if (service.value && selectedDoctor) {
+                document.getElementById('appointmentSummary').style.display = 'block';
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all required fields
+            const service = document.getElementById('service').value;
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const patientType = document.getElementById('patientType').value;
+            
+            if (!service) {
+                alert('Please select a service');
+                return;
+            }
+            
+            if (!selectedDoctor) {
+                alert('Please select a doctor');
+                return;
+            }
+            
+            if (!firstName || !lastName) {
+                alert('Please enter your full name');
+                return;
+            }
+            
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            if (!phone) {
+                alert('Please enter your phone number');
+                return;
+            }
+            
+            if (!date) {
+                alert('Please select a date');
+                return;
+            }
+            
+            if (!selectedTime) {
+                alert('Please select a time slot');
+                return;
+            }
+            
+            if (!patientType) {
+                alert('Please select patient type');
+                return;
+            }
+            
+            // Show success modal
+            document.getElementById('successModal').style.display = 'flex';
+            
+            // Reset form
+            this.reset();
+            selectedDoctor = null;
+            selectedTime = null;
+            document.getElementById('doctorCards').innerHTML = '';
+            document.getElementById('timeSlots').innerHTML = '';
+            document.getElementById('appointmentSummary').style.display = 'none';
+        });
+
+        // Close modal function
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+    </script>
+</body>
+</html>
