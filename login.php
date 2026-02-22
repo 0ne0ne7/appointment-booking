@@ -1,5 +1,6 @@
 <?php
 require_once 'config.php';
+requireDbConnection();
 
 // Redirect if already logged in
 if (isLoggedIn()) {
